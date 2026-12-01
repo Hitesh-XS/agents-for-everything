@@ -22,7 +22,7 @@ Compares customer data, voice, SMS, validity, and budget requirements against av
 ```bash
 afe add telecom/telecom-plan-advisor          # copy this agent (and the agents it uses) into ./agents
 afe info telecom/telecom-plan-advisor         # manifest, tools, safety level
-afe test telecom/telecom-plan-advisor         # run its 10 eval cases
+afe test telecom/telecom-plan-advisor         # run its 11 eval cases
 ```
 
 ```python
@@ -92,7 +92,7 @@ Full policy: [SECURITY.md](../../../../SECURITY.md).
 
 ## 📏 Evaluation
 
-- **10 test cases** in [`evals/cases.jsonl`](evals/cases.jsonl), judged with [`evals/rubric.md`](evals/rubric.md).
+- **11 test cases** in [`evals/cases.jsonl`](evals/cases.jsonl), judged with [`evals/rubric.md`](evals/rubric.md).
 - **Targets:** pass_rate ≥ 0.9 ([`eval.yaml`](evals/eval.yaml)).
 - **Run:** `afe test telecom/telecom-plan-advisor`
 
