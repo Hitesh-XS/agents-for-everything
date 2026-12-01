@@ -49,7 +49,7 @@ def compute_contract_digest(agent_dir: Path) -> str:
         target = agent_dir / rel
         h.update(rel.encode("utf-8"))
         if target.exists():
-            h.update(target.read_bytes())
+            h.update(target.read_bytes().replace(b"\r\n", b"\n"))
     return f"sha256:{h.hexdigest()}"
 
 

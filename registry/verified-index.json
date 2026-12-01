@@ -1,7 +1,7 @@
 {
   "apiVersion": "afe/v1",
-  "verified_count": 571,
-  "total_count": 571,
+  "verified_count": 573,
+  "total_count": 573,
   "agents": {
     "browser/booking-agent": {
       "agent_id": "browser/booking-agent",
@@ -4802,6 +4802,30 @@
       "eval_total": 10,
       "eval_pass_rate": 1.0,
       "digest": "sha256:0ba090f7e3284452b3669c05c45b15b5a2f84d86f6259daeb1029323eedcb800"
+    },
+    "telecom/network-ops-assistant": {
+      "agent_id": "telecom/network-ops-assistant",
+      "verified": true,
+      "badge": "verified",
+      "safety_level": "S1",
+      "safety_reviewed": true,
+      "maturity": "prototype",
+      "eval_passed": 0,
+      "eval_total": 0,
+      "eval_pass_rate": 1.0,
+      "digest": "sha256:ddc8ac794873a253130d7c717d48f8a320db2d45f2003ac4cda719ba6705a5a7"
+    },
+    "telecom/telecom-plan-advisor": {
+      "agent_id": "telecom/telecom-plan-advisor",
+      "verified": true,
+      "badge": "verified",
+      "safety_level": "S1",
+      "safety_reviewed": true,
+      "maturity": "prototype",
+      "eval_passed": 0,
+      "eval_total": 0,
+      "eval_pass_rate": 1.0,
+      "digest": "sha256:85e9afaabdba9a3e2344578eea1d5ef449637e79863f4a2a5e23bf53c5e2d31e"
     },
     "research/citation-manager": {
       "agent_id": "research/citation-manager",

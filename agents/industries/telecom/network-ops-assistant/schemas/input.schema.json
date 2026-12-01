@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "afe://telecom/network-ops-assistant/input",
+  "title": "Network Ops Assistant Input",
+  "description": "Network alerts, KPI time series, and optional network context.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["alerts", "kpis"],
+  "properties": {
+    "alerts": {
+      "type": "array",
+      "description": "Network alerts requiring triage.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "severity", "service", "region", "description"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "severity": {
+            "type": "string",
+            "enum": ["critical", "high", "medium", "low", "unknown"]
+          },
+          "service": {"type": "string"},
+          "region": {"type": "string"},
+          "description": {"type": "string"},
+          "timestamp": {"type": "string"}
+        }
+      }
+    },
+    "kpis": {
+      "type": "object",
+      "description": "KPI names mapped to chronological numeric measurements.",
+      "additionalProperties": {
+        "type": "array",
+        "items": {"type": "number"}
+      }
+    },
+    "context": {
+      "type": "object",
+      "description": "Optional network and measurement context.",
+      "additionalProperties": {
+        "type": ["string", "number", "boolean", "null"]
+      }
+    }
+  }
+}

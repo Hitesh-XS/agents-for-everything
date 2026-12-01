@@ -46,7 +46,7 @@ CATEGORY_EMOJI = {
     "productivity": "✅", "personal": "🏠", "travel": "✈️", "wellness": "🌿", "education": "🎓",
     "creative": "🎨", "community": "🌍",
     "banking": "🏦", "insurance": "☂️", "healthcare": "🏥", "ecommerce": "🛒", "real-estate": "🏘️",
-    "manufacturing": "🏭", "agriculture": "🌾", "energy": "⚡", "government": "🏛️",
+    "manufacturing": "🏭", "agriculture": "🌾", "energy": "⚡", "telecom": "📡", "government": "🏛️",
     "hospitality": "🏨", "science": "🔬", "gaming": "🎮",
 }
 

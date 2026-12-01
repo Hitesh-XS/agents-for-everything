@@ -68,6 +68,7 @@ CATEGORY_TO_FAMILY: dict[str, str] = {
     "manufacturing": "industries",
     "agriculture": "industries",
     "energy": "industries",
+    "telecom": "industries",
     "government": "industries",
     "hospitality": "industries",
     "science": "industries",

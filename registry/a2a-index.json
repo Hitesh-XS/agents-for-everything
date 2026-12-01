@@ -1,8 +1,8 @@
 {
   "apiVersion": "afe/v1",
   "protocol": "a2a",
-  "total": 571,
-  "verified": 571,
+  "total": 573,
+  "verified": 573,
   "cards": [
     {
       "name": "Booking Assistant",
@@ -31990,6 +31990,431 @@
         "digest": "sha256:0ba090f7e3284452b3669c05c45b15b5a2f84d86f6259daeb1029323eedcb800"
       },
       "url": "agents/industries/science/simulation-setup/"
+    },
+    {
+      "name": "Network Ops Assistant",
+      "id": "telecom/network-ops-assistant",
+      "version": "0.1.0",
+      "description": "Orchestrates alert triage and KPI anomaly detection to prioritise telecom incidents and recommend read-only investigation steps.",
+      "capabilities": {
+        "streaming": false,
+        "stateTransitionHistory": false
+      },
+      "skills": [
+        {
+          "id": "telecom/network-ops-assistant",
+          "name": "Network Ops Assistant",
+          "description": "Coordinates reusable alert-triage and anomaly-detection agents to analyse network alerts and KPI measurements without modifying network infrastructure.",
+          "tags": [
+            "telecom",
+            "network-operations",
+            "incident-triage"
+          ],
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "afe://telecom/network-ops-assistant/input",
+            "title": "Network Ops Assistant Input",
+            "description": "Network alerts, KPI time series, and optional network context.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "alerts",
+              "kpis"
+            ],
+            "properties": {
+              "alerts": {
+                "type": "array",
+                "description": "Network alerts requiring triage.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "severity",
+                    "service",
+                    "region",
+                    "description"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "severity": {
+                      "type": "string",
+                      "enum": [
+                        "critical",
+                        "high",
+                        "medium",
+                        "low",
+                        "unknown"
+                      ]
+                    },
+                    "service": {
+                      "type": "string"
+                    },
+                    "region": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "kpis": {
+                "type": "object",
+                "description": "KPI names mapped to chronological numeric measurements.",
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "context": {
+                "type": "object",
+                "description": "Optional network and measurement context.",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "outputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "afe://telecom/network-ops-assistant/output",
+            "title": "Network Ops Assistant Output",
+            "description": "Prioritised network incident analysis and KPI anomaly findings.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "result",
+              "priority",
+              "alert_triage",
+              "kpi_anomalies",
+              "recommendations",
+              "requires_human_review"
+            ],
+            "properties": {
+              "result": {
+                "type": "string"
+              },
+              "priority": {
+                "type": "string",
+                "enum": [
+                  "critical",
+                  "high",
+                  "medium",
+                  "low",
+                  "unknown"
+                ]
+              },
+              "alert_triage": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": true
+              },
+              "kpi_anomalies": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "metric",
+                    "has_anomalies",
+                    "anomaly_indices"
+                  ],
+                  "properties": {
+                    "metric": {
+                      "type": "string"
+                    },
+                    "has_anomalies": {
+                      "type": "boolean"
+                    },
+                    "anomaly_indices": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              },
+              "recommendations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "requires_human_review": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "safetyLevel": "S1",
+        "autonomyLevel": "L1",
+        "maturity": "prototype",
+        "license": "Apache-2.0",
+        "verificationBadge": "verified",
+        "digest": "sha256:ddc8ac794873a253130d7c717d48f8a320db2d45f2003ac4cda719ba6705a5a7"
+      },
+      "url": "agents/industries/telecom/network-ops-assistant/"
+    },
+    {
+      "name": "Telecom Plan Advisor",
+      "id": "telecom/telecom-plan-advisor",
+      "version": "0.1.0",
+      "description": "Recommends suitable telecom plans based on customer usage, requirements, and budget.",
+      "capabilities": {
+        "streaming": false,
+        "stateTransitionHistory": false
+      },
+      "skills": [
+        {
+          "id": "telecom/telecom-plan-advisor",
+          "name": "Telecom Plan Advisor",
+          "description": "Compares customer data, voice, SMS, validity, and budget requirements against available telecom plans and explains the best matches.",
+          "tags": [
+            "telecom",
+            "plan-recommendation",
+            "customer-usage"
+          ],
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "afe://telecom/telecom-plan-advisor/input",
+            "title": "Telecom Plan Advisor Input",
+            "description": "Customer requirements and available telecom plans.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "customer",
+              "plans"
+            ],
+            "properties": {
+              "customer": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "monthly_data_gb",
+                  "monthly_voice_minutes",
+                  "monthly_sms",
+                  "budget"
+                ],
+                "properties": {
+                  "monthly_data_gb": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "monthly_voice_minutes": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "monthly_sms": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "budget": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "currency": {
+                    "type": "string",
+                    "default": "INR"
+                  },
+                  "preferred_validity_days": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "requires_5g": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "priorities": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "low_price",
+                        "high_data",
+                        "unlimited_voice",
+                        "long_validity",
+                        "5g"
+                      ]
+                    }
+                  }
+                }
+              },
+              "plans": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "plan_id",
+                    "name",
+                    "price",
+                    "validity_days",
+                    "data_gb",
+                    "voice_minutes",
+                    "sms"
+                  ],
+                  "properties": {
+                    "plan_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "price": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "validity_days": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "data_gb": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Total data allowance for the plan validity period, in GB."
+                    },
+                    "voice_minutes": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "sms": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "supports_5g": {
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "unlimited_voice": {
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "outputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "afe://telecom/telecom-plan-advisor/output",
+            "title": "Telecom Plan Advisor Output",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "result",
+              "recommendations",
+              "best_plan_id",
+              "budget_fit",
+              "unmet_requirements",
+              "requires_human_review"
+            ],
+            "properties": {
+              "result": {
+                "type": "string"
+              },
+              "recommendations": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "plan_id",
+                    "plan_name",
+                    "price",
+                    "suitability_score",
+                    "reasons",
+                    "limitations"
+                  ],
+                  "properties": {
+                    "plan_id": {
+                      "type": "string"
+                    },
+                    "plan_name": {
+                      "type": "string"
+                    },
+                    "price": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "suitability_score": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "reasons": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "limitations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "best_plan_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "budget_fit": {
+                "type": "boolean"
+              },
+              "unmet_requirements": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "requires_human_review": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "safetyLevel": "S1",
+        "autonomyLevel": "L1",
+        "maturity": "prototype",
+        "license": "Apache-2.0",
+        "verificationBadge": "verified",
+        "digest": "sha256:85e9afaabdba9a3e2344578eea1d5ef449637e79863f4a2a5e23bf53c5e2d31e"
+      },
+      "url": "agents/industries/telecom/telecom-plan-advisor/"
     },
     {
       "name": "Citation Manager",

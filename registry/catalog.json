@@ -1,8 +1,8 @@
 {
   "apiVersion": "afe/v1",
   "counts": {
-    "agents": 571,
-    "verified_agents": 571,
+    "agents": 573,
+    "verified_agents": 573,
     "teams": 22,
     "recipes": 12,
     "mcp_servers": 36
@@ -13574,6 +13574,71 @@
         "simulation"
       ],
       "path": "agents/industries/science/simulation-setup"
+    },
+    {
+      "id": "telecom/network-ops-assistant",
+      "name": "Network Ops Assistant",
+      "version": "0.1.0",
+      "family": "industries",
+      "category": "telecom",
+      "tier": "composite",
+      "maturity": "prototype",
+      "priority": "P1",
+      "pattern": "augmented-llm",
+      "autonomy": "L1",
+      "safety_level": "S1",
+      "verified": true,
+      "badge": "verified",
+      "digest": "sha256:ddc8ac794873a253130d7c717d48f8a320db2d45f2003ac4cda719ba6705a5a7",
+      "summary": "Orchestrates alert triage and KPI anomaly detection to prioritise telecom incidents and recommend read-only investigation steps.",
+      "tools": {
+        "required": [],
+        "optional": []
+      },
+      "uses_agents": [
+        "devops/alert-triager",
+        "data/anomaly-detector"
+      ],
+      "locales": [
+        "en"
+      ],
+      "tags": [
+        "telecom",
+        "network-operations",
+        "incident-triage"
+      ],
+      "path": "agents/industries/telecom/network-ops-assistant"
+    },
+    {
+      "id": "telecom/telecom-plan-advisor",
+      "name": "Telecom Plan Advisor",
+      "version": "0.1.0",
+      "family": "industries",
+      "category": "telecom",
+      "tier": "atomic",
+      "maturity": "prototype",
+      "priority": "P1",
+      "pattern": "augmented-llm",
+      "autonomy": "L1",
+      "safety_level": "S1",
+      "verified": true,
+      "badge": "verified",
+      "digest": "sha256:85e9afaabdba9a3e2344578eea1d5ef449637e79863f4a2a5e23bf53c5e2d31e",
+      "summary": "Recommends suitable telecom plans based on customer usage, requirements, and budget.",
+      "tools": {
+        "required": [],
+        "optional": []
+      },
+      "uses_agents": [],
+      "locales": [
+        "en"
+      ],
+      "tags": [
+        "telecom",
+        "plan-recommendation",
+        "customer-usage"
+      ],
+      "path": "agents/industries/telecom/telecom-plan-advisor"
     },
     {
       "id": "research/citation-manager",

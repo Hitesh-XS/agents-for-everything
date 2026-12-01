@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "afe://telecom/telecom-plan-advisor/input",
+  "title": "Telecom Plan Advisor Input",
+  "description": "Customer requirements and available telecom plans.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["customer", "plans"],
+  "properties": {
+    "customer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["monthly_data_gb", "monthly_voice_minutes", "monthly_sms", "budget"],
+      "properties": {
+        "monthly_data_gb": {"type": "number", "minimum": 0},
+        "monthly_voice_minutes": {"type": "number", "minimum": 0},
+        "monthly_sms": {"type": "integer", "minimum": 0},
+        "budget": {"type": "number", "exclusiveMinimum": 0},
+        "currency": {"type": "string", "default": "INR"},
+        "preferred_validity_days": {"type": "integer", "minimum": 1},
+        "requires_5g": {"type": "boolean", "default": false},
+        "priorities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["low_price", "high_data", "unlimited_voice", "long_validity", "5g"]
+          }
+        }
+      }
+    },
+    "plans": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["plan_id", "name", "price", "validity_days", "data_gb", "voice_minutes", "sms"],
+        "properties": {
+          "plan_id": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "price": {"type": "number", "minimum": 0},
+          "validity_days": {"type": "integer", "minimum": 1},
+          "data_gb": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Total data allowance for the plan validity period, in GB."
+          },
+          "voice_minutes": {"type": "number", "minimum": 0},
+          "sms": {"type": "integer", "minimum": 0},
+          "supports_5g": {"type": "boolean", "default": false},
+          "unlimited_voice": {"type": "boolean", "default": false},
+          "description": {"type": "string"}
+        }
+      }
+    }
+  }
+}

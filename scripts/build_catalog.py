@@ -109,7 +109,7 @@ def main() -> int:
                 "uses_agents": m.uses_agents,
                 "locales": m.locales,
                 "tags": m.tags,
-                "path": str(m.directory.relative_to(ROOT)) if m.directory else "",
+                "path": m.directory.relative_to(ROOT).as_posix() if m.directory else "",
             }
             for m in agents.values()
         ],
@@ -251,7 +251,7 @@ def main() -> int:
         "|---|---|---|---|---|---|---|---|---|",
     ]
     for m in agents.values():
-        rel = m.directory.relative_to(ROOT) if m.directory else ""
+        rel = m.directory.relative_to(ROOT).as_posix() if m.directory else ""
         badge = verified_records.get(m.id, {}).get("badge", "unverified")
         lines.append(
             f"| [`{m.id}`]({rel}/README.md) | {m.name} | `{m.family}/{m.category}` | {m.tier} | `{m.maturity}` | {'✅' if badge == 'verified' else '—'} | {m.priority} | {m.safety_level} | {m.summary} |"

@@ -2,7 +2,7 @@
   "name": "Agents for Everything Registry",
   "id": "afe/registry",
   "version": "1.0.0",
-  "description": "Open A2A discovery registry indexing 571 composable agents (571 passing contract checks), 22 teams, 12 recipes, and 36 MCP servers.",
+  "description": "Open A2A discovery registry indexing 573 composable agents (573 passing contract checks), 22 teams, 12 recipes, and 36 MCP servers.",
   "capabilities": {
     "streaming": true,
     "stateTransitionHistory": true
@@ -2412,6 +2412,18 @@
       "id": "science/simulation-setup",
       "name": "Simulation Setup Agent",
       "description": "Configures simulation runs (CFD, FEA, molecular) from specifications.",
+      "verificationBadge": "verified"
+    },
+    {
+      "id": "telecom/network-ops-assistant",
+      "name": "Network Ops Assistant",
+      "description": "Orchestrates alert triage and KPI anomaly detection to prioritise telecom incidents and recommend read-only investigation steps.",
+      "verificationBadge": "verified"
+    },
+    {
+      "id": "telecom/telecom-plan-advisor",
+      "name": "Telecom Plan Advisor",
+      "description": "Recommends suitable telecom plans based on customer usage, requirements, and budget.",
       "verificationBadge": "verified"
     },
     {

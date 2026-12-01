@@ -68,7 +68,7 @@ flowchart LR
 ## 🔗 Composes with
 
 - **Uses:** _none (atomic building block)_
-- **Used by agents:** _none yet_
+- **Used by agents:** [`telecom/network-ops-assistant`](../../../industries/telecom/network-ops-assistant/README.md)
 
 ## 🧰 Tools (MCP servers)
 

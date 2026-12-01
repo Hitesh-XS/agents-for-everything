@@ -2,7 +2,7 @@
 
 > Auto-generated from `agent.yaml`, `team.yaml`, `recipe.yaml`, and `server.yaml` manifests via `scripts/build_catalog.py`.
 
-- **Agents:** 571 (571 pass contract checks: schemas, offline evals, safety policy, no secrets)
+- **Agents:** 573 (573 pass contract checks: schemas, offline evals, safety policy, no secrets)
 - **Teams:** 22
 - **Recipes:** 12
 - **MCP Servers:** 36
@@ -413,6 +413,8 @@
 | [`science/proof-assistant`](agents/industries/science/proof-assistant/README.md) | Formal Proof Assistant | `industries/science` | composite | `prototype` | ✅ | P2 | S0 | Helps write and check formal proofs (Lean). |
 | [`science/results-to-manuscript`](agents/industries/science/results-to-manuscript/README.md) | Manuscript Drafter | `industries/science` | composite | `prototype` | ✅ | P2 | S0 | Drafts paper sections from results and notes, with references. |
 | [`science/simulation-setup`](agents/industries/science/simulation-setup/README.md) | Simulation Setup Agent | `industries/science` | composite | `prototype` | ✅ | P2 | S2 | Configures simulation runs (CFD, FEA, molecular) from specifications. |
+| [`telecom/network-ops-assistant`](agents/industries/telecom/network-ops-assistant/README.md) | Network Ops Assistant | `industries/telecom` | composite | `prototype` | ✅ | P1 | S1 | Orchestrates alert triage and KPI anomaly detection to prioritise telecom incidents and recommend read-only investigation steps. |
+| [`telecom/telecom-plan-advisor`](agents/industries/telecom/telecom-plan-advisor/README.md) | Telecom Plan Advisor | `industries/telecom` | atomic | `prototype` | ✅ | P1 | S1 | Recommends suitable telecom plans based on customer usage, requirements, and budget. |
 | [`research/citation-manager`](agents/information/research/citation-manager/README.md) | Citation Manager | `information/research` | atomic | `prototype` | ✅ | P2 | S1 | Formats references, finds DOIs and checks every citation exists. |
 | [`research/comparison-analyst`](agents/information/research/comparison-analyst/README.md) | Comparison Analyst | `information/research` | atomic | `prototype` | ✅ | P1 | S1 | Scores options X vs Y vs Z against weighted criteria with transparent trade-offs. |
 | [`research/competitive-analyst`](agents/information/research/competitive-analyst/README.md) | Competitive Analyst | `information/research` | composite | `prototype` | ✅ | P1 | S1 | Builds competitor profiles and pricing/feature comparison matrices. |

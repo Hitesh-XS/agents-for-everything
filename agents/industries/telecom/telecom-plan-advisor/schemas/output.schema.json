@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "afe://telecom/telecom-plan-advisor/output",
+  "title": "Telecom Plan Advisor Output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "result",
+    "recommendations",
+    "best_plan_id",
+    "budget_fit",
+    "unmet_requirements",
+    "requires_human_review"
+  ],
+  "properties": {
+    "result": {
+      "type": "string"
+    },
+    "recommendations": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "plan_id",
+          "plan_name",
+          "price",
+          "suitability_score",
+          "reasons",
+          "limitations"
+        ],
+        "properties": {
+          "plan_id": {
+            "type": "string"
+          },
+          "plan_name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "suitability_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "best_plan_id": {
+      "type": ["string", "null"]
+    },
+    "budget_fit": {
+      "type": "boolean"
+    },
+    "unmet_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requires_human_review": {
+      "type": "boolean"
+    }
+  }
+}
