@@ -22,7 +22,7 @@ Coordinates reusable alert-triage and anomaly-detection agents to analyse networ
 ```bash
 afe add telecom/network-ops-assistant          # copy this agent (and the agents it uses) into ./agents
 afe info telecom/network-ops-assistant         # manifest, tools, safety level
-afe test telecom/network-ops-assistant         # run its 11 eval cases
+afe test telecom/network-ops-assistant         # run its 12 eval cases
 ```
 
 ```python
@@ -93,7 +93,7 @@ Full policy: [SECURITY.md](../../../../SECURITY.md).
 
 ## 📏 Evaluation
 
-- **11 test cases** in [`evals/cases.jsonl`](evals/cases.jsonl), judged with [`evals/rubric.md`](evals/rubric.md).
+- **12 test cases** in [`evals/cases.jsonl`](evals/cases.jsonl), judged with [`evals/rubric.md`](evals/rubric.md).
 - **Targets:** pass_rate ≥ 0.9 ([`eval.yaml`](evals/eval.yaml)).
 - **Run:** `afe test telecom/network-ops-assistant`
 

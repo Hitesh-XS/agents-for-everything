@@ -83,7 +83,13 @@ class AgentImpl(BaseAgentImplementation):
         runner: AgentExecutionHelper,
     ) -> dict[str, Any]:
 
-        alerts = input_data["alerts"]
+        alerts = [
+            {
+                **alert,
+                "severity": str(alert.get("severity", "unknown")).strip().lower(),
+            }
+            for alert in input_data["alerts"]
+        ]
         kpis = input_data["kpis"]
         context = input_data.get("context", {})
 

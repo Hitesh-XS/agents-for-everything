@@ -13589,7 +13589,7 @@
       "safety_level": "S1",
       "verified": true,
       "badge": "verified",
-      "digest": "sha256:ddc8ac794873a253130d7c717d48f8a320db2d45f2003ac4cda719ba6705a5a7",
+      "digest": "sha256:7e72cbf562bed22e1e0dad16aca88213ec1d5b2c4db319fb64cfa40b44f8128b",
       "summary": "Orchestrates alert triage and KPI anomaly detection to prioritise telecom incidents and recommend read-only investigation steps.",
       "tools": {
         "required": [],
@@ -13623,7 +13623,7 @@
       "safety_level": "S1",
       "verified": true,
       "badge": "verified",
-      "digest": "sha256:85e9afaabdba9a3e2344578eea1d5ef449637e79863f4a2a5e23bf53c5e2d31e",
+      "digest": "sha256:5412cf854f89ed0c228ce3df058cffe722eb5f68386767d0279551e22bd4cf22",
       "summary": "Recommends suitable telecom plans based on customer usage, requirements, and budget.",
       "tools": {
         "required": [],

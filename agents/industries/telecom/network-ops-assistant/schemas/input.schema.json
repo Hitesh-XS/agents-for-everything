@@ -18,7 +18,7 @@
           "id": {"type": "string", "minLength": 1},
           "severity": {
             "type": "string",
-            "enum": ["critical", "high", "medium", "low", "unknown"]
+            "pattern": "^([cC][rR][iI][tT][iI][cC][aA][lL]|[hH][iI][gG][hH]|[mM][eE][dD][iI][uU][mM]|[lL][oO][wW]|[uU][nN][kK][nN][oO][wW][nN])$"
           },
           "service": {"type": "string"},
           "region": {"type": "string"},

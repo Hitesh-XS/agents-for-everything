@@ -10,7 +10,7 @@ metadata:
   maturity: prototype
   priority: P1
   tags: ["telecom", "network-operations", "incident-triage"]
-  maintainers: ["@rupeshbharambe24"]
+  maintainers: ["@rupeshbharambe24", "@Hitesh-XS"]
   license: Apache-2.0
 
 spec:

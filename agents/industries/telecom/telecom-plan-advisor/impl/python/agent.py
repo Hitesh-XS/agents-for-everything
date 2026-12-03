@@ -22,19 +22,26 @@ def evaluate_plan(
 
     budget = float(customer["budget"])
     price = float(plan["price"])
+    validity = int(plan["validity_days"])
 
-    if price > budget:
+    if validity <= 0:
+        raise ValueError("Plan validity_days must be greater than zero.")
+
+    monthly_cost = price * 30.0 / validity
+
+    if monthly_cost > budget:
         return {
             "eligible": False,
             "score": 0.0,
             "reasons": [],
             "limitations": [
-                f"Price {price:g} exceeds the budget of {budget:g}."
+                f"Monthly equivalent cost {monthly_cost:.2f} exceeds "
+                f"the monthly budget of {budget:g}."
             ],
             "unmet": ["budget"],
+            "monthly_cost": monthly_cost,
         }
 
-    validity = int(plan["validity_days"])
     usage_factor = validity / 30.0
 
     required_data = float(customer["monthly_data_gb"]) * usage_factor
@@ -47,7 +54,8 @@ def evaluate_plan(
 
     score = 20.0
     reasons.append(
-        f"Plan price {price:g} is within the budget of {budget:g}."
+        f"Monthly equivalent cost {monthly_cost:.2f} is within "
+        f"the monthly budget of {budget:g}."
     )
 
     if required_data == 0 or data >= required_data:
@@ -114,6 +122,7 @@ def evaluate_plan(
         "reasons": reasons,
         "limitations": limitations,
         "unmet": unmet,
+        "monthly_cost": monthly_cost,
     }
 
 
@@ -141,20 +150,29 @@ class AgentImpl(BaseAgentImplementation):
                 "plan_id": plan["plan_id"],
                 "plan_name": plan["name"],
                 "price": float(plan["price"]),
+                "_monthly_cost": evaluation["monthly_cost"],
                 "suitability_score": evaluation["score"],
                 "reasons": evaluation["reasons"],
                 "limitations": evaluation["limitations"],
+                "_unmet": evaluation["unmet"],
             })
 
         evaluated.sort(
             key=lambda item: (
                 -item["suitability_score"],
-                item["price"],
+                item["_monthly_cost"],
                 item["plan_id"],
             )
         )
 
-        recommendations = evaluated[:3]
+        recommendations = [
+            {
+                key: value
+                for key, value in item.items()
+                if key not in {"_monthly_cost", "_unmet"}
+            }
+            for item in evaluated[:3]
+        ]
 
         if recommendations:
             best = recommendations[0]
@@ -164,7 +182,7 @@ class AgentImpl(BaseAgentImplementation):
                 f"{best['plan_name']} with a suitability score of "
                 f"{best['suitability_score']}/100."
             )
-            unmet_requirements = sorted(best["limitations"])
+            unmet_requirements = sorted(evaluated[0].get("_unmet", []))
             requires_human_review = False
         else:
             best_plan_id = None
