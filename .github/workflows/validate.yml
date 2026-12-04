@@ -30,3 +30,8 @@ jobs:
         run: PYTHONPATH=.:packages/core-python/src:cli/src python3 -m afe_cli verify --all --skip-evals
       - name: Run core-typescript unit tests
         run: node --test packages/core-typescript/tests/*.test.ts packages/adapters/tests/*.test.ts
+      - name: Build and pack @agents-for-everything/core
+        run: |
+          npm ci
+          npm run build -w @agents-for-everything/core
+          npm pack -w @agents-for-everything/core --dry-run

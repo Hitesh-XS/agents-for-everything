@@ -5,7 +5,9 @@ name: Release
 #   2. build the Python packages,
 #   3. create a GitHub Release with those files attached,
 #   4. publish the packages to PyPI via Trusted Publishing (no API token needed;
-#      see docs/guides/publishing.md for the one-time PyPI setup).
+#      see docs/guides/publishing.md for the one-time PyPI setup),
+#   5. publish @agents-for-everything/core to npm via Trusted Publishing
+#      (skipped when that version is already on npm).
 
 on:
   push:
@@ -75,3 +77,29 @@ jobs:
           packages-dir: dist/
           # Re-running after a partial upload must not fail on files PyPI already has.
           skip-existing: true
+
+  publish-npm:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@agents-for-everything/core
+    permissions:
+      contents: read
+      id-token: write   # required for npm Trusted Publishing (needs npm >= 11.5.1, Node >= 22.14)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"   # ships npm 11, which supports Trusted Publishing
+          registry-url: "https://registry.npmjs.org"
+      - run: npm ci
+      - name: Publish @agents-for-everything/core
+        run: |
+          VERSION=$(node -p "require('./packages/core-typescript/package.json').version")
+          if npm view "@agents-for-everything/core@${VERSION}" version >/dev/null 2>&1; then
+            echo "@agents-for-everything/core@${VERSION} is already on npm; skipping."
+          else
+            # Trusted Publishing uses OIDC (no token) and adds provenance automatically.
+            npm publish -w @agents-for-everything/core --access public
+          fi
