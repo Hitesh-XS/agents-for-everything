@@ -32094,6 +32094,7 @@
               "result",
               "priority",
               "alert_triage",
+              "kpi_data_status",
               "kpi_anomalies",
               "recommendations",
               "requires_human_review"
@@ -32119,6 +32120,14 @@
                 ],
                 "additionalProperties": true
               },
+              "kpi_data_status": {
+                "type": "string",
+                "enum": [
+                  "analyzed",
+                  "insufficient",
+                  "not_provided"
+                ]
+              },
               "kpi_anomalies": {
                 "type": "array",
                 "items": {
@@ -32126,12 +32135,30 @@
                   "additionalProperties": false,
                   "required": [
                     "metric",
+                    "status",
+                    "sample_count",
+                    "minimum_required",
                     "has_anomalies",
                     "anomaly_indices"
                   ],
                   "properties": {
                     "metric": {
                       "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "analyzed",
+                        "insufficient"
+                      ]
+                    },
+                    "sample_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "minimum_required": {
+                      "type": "integer",
+                      "minimum": 3
                     },
                     "has_anomalies": {
                       "type": "boolean"
@@ -32165,7 +32192,7 @@
         "maturity": "prototype",
         "license": "Apache-2.0",
         "verificationBadge": "verified",
-        "digest": "sha256:7e72cbf562bed22e1e0dad16aca88213ec1d5b2c4db319fb64cfa40b44f8128b"
+        "digest": "sha256:3e45d7ecd53ca9c0943b4d953d9762cc06f536bc3217d732d441dd01e97ed51f"
       },
       "url": "agents/industries/telecom/network-ops-assistant/"
     },
@@ -32406,7 +32433,7 @@
         "maturity": "prototype",
         "license": "Apache-2.0",
         "verificationBadge": "verified",
-        "digest": "sha256:5412cf854f89ed0c228ce3df058cffe722eb5f68386767d0279551e22bd4cf22"
+        "digest": "sha256:21ec56706ce57b0288265124ead8dc19c4b4748053eb6ecb9d42eadd477dba45"
       },
       "url": "agents/industries/telecom/telecom-plan-advisor/"
     },

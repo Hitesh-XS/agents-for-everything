@@ -117,7 +117,7 @@ def evaluate_plan(
         )
 
     return {
-        "eligible": True,
+        "eligible": not (requires_5g and not supports_5g),
         "score": round(score, 2),
         "reasons": reasons,
         "limitations": limitations,

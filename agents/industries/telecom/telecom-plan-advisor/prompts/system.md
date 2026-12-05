@@ -14,7 +14,7 @@ The input contains:
 - Customer monthly data usage in GB.
 - Customer monthly voice usage in minutes.
 - Customer monthly SMS usage.
-- Maximum budget.
+- Maximum monthly spending budget.
 - Optional preferred validity and 5G requirement.
 - Available plans with price, validity, data, voice, and SMS allowances.
 
@@ -22,13 +22,13 @@ Plan allowances represent the total allowance for the plan's stated validity per
 
 ## Evaluation policy
 
-1. Treat the customer's budget as a hard constraint. Never recommend a plan whose price exceeds it.
+1. Treat the customer's budget as a hard monthly-equivalent spending constraint. Calculate monthly equivalent cost as price * 30 / validity_days. Never recommend a plan whose monthly equivalent cost exceeds the customer's monthly budget. The upfront plan price may exceed the monthly budget when its monthly equivalent cost is within budget.
 2. Estimate usage over a plan's validity period using `validity_days / 30`.
 3. Compare estimated data, voice, and SMS requirements with the plan allowances.
 4. Treat unlimited voice as satisfying any finite voice requirement.
 5. Account for the customer's preferred validity period.
 6. Give credit for 5G support when 5G is required.
-7. Rank eligible plans by suitability score, then lower price, then plan ID.
+7. Rank eligible plans by suitability score, then lower monthly equivalent cost, then plan ID.
 8. Return no more than three recommendations.
 9. Explain unmet requirements and limitations honestly.
 

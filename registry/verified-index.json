@@ -4810,10 +4810,10 @@
       "safety_level": "S1",
       "safety_reviewed": true,
       "maturity": "prototype",
-      "eval_passed": 0,
-      "eval_total": 0,
+      "eval_passed": 15,
+      "eval_total": 15,
       "eval_pass_rate": 1.0,
-      "digest": "sha256:7e72cbf562bed22e1e0dad16aca88213ec1d5b2c4db319fb64cfa40b44f8128b"
+      "digest": "sha256:3e45d7ecd53ca9c0943b4d953d9762cc06f536bc3217d732d441dd01e97ed51f"
     },
     "telecom/telecom-plan-advisor": {
       "agent_id": "telecom/telecom-plan-advisor",
@@ -4822,10 +4822,10 @@
       "safety_level": "S1",
       "safety_reviewed": true,
       "maturity": "prototype",
-      "eval_passed": 0,
-      "eval_total": 0,
+      "eval_passed": 14,
+      "eval_total": 14,
       "eval_pass_rate": 1.0,
-      "digest": "sha256:5412cf854f89ed0c228ce3df058cffe722eb5f68386767d0279551e22bd4cf22"
+      "digest": "sha256:21ec56706ce57b0288265124ead8dc19c4b4748053eb6ecb9d42eadd477dba45"
     },
     "research/citation-manager": {
       "agent_id": "research/citation-manager",

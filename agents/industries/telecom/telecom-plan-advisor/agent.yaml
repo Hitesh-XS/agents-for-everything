@@ -42,5 +42,5 @@ spec:
   evals:
     suite: evals/eval.yaml
     targets: { pass_rate: 0.9 }
-  exports: [python, typescript, mcp-server, a2a-card, agent-skill, subagent]
+  exports: [python, mcp-server, a2a-card, agent-skill, subagent]
   locales: [en]

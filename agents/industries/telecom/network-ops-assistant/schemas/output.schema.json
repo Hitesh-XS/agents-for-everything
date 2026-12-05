@@ -9,6 +9,7 @@
     "result",
     "priority",
     "alert_triage",
+    "kpi_data_status",
     "kpi_anomalies",
     "recommendations",
     "requires_human_review"
@@ -25,14 +26,37 @@
       "type": ["object", "null"],
       "additionalProperties": true
     },
+    "kpi_data_status": {
+      "type": "string",
+      "enum": ["analyzed", "insufficient", "not_provided"]
+    },
     "kpi_anomalies": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["metric", "has_anomalies", "anomaly_indices"],
+        "required": [
+          "metric",
+          "status",
+          "sample_count",
+          "minimum_required",
+          "has_anomalies",
+          "anomaly_indices"
+        ],
         "properties": {
           "metric": {"type": "string"},
+          "status": {
+            "type": "string",
+            "enum": ["analyzed", "insufficient"]
+          },
+          "sample_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minimum_required": {
+            "type": "integer",
+            "minimum": 3
+          },
           "has_anomalies": {"type": "boolean"},
           "anomaly_indices": {
             "type": "array",

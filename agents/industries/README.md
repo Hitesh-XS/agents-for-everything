@@ -6,7 +6,7 @@
 
 Vertical agent packs combining domain regulations, specialized schemas, local/on-prem open-weights profiles, and reusable horizontal agents from `core/`, `perception/`, `information/`, and `action/`.
 
-## Available Industry Packs (12 Packs)
+## Available Industry Packs (13 Packs)
 
 | Pack | Agents | S3/S4 Gated | Horizontal Agents Reused | Domain Review Focus |
 |---|---|---|---|---|
@@ -29,4 +29,4 @@ Vertical agent packs combining domain regulations, specialized schemas, local/on
 - [`profiles/low-bandwidth-edge.yaml`](../../profiles/low-bandwidth-edge.yaml) — edge `ollama` (`llama3.2:3b`) voice-first profile for **agriculture and civic field services**.
 
 ## Proposing Additional Industry Packs
-Future planned packs (Telecom, Automotive & Mobility, Aviation, Construction, Pharma, Maritime, Mining) use the [`New Category RFC`](../../.github/ISSUE_TEMPLATE/new-category-rfc.yml) template.
+Future planned packs (Automotive & Mobility, Aviation, Construction, Pharma, Maritime, Mining) use the [`New Category RFC`](../../.github/ISSUE_TEMPLATE/new-category-rfc.yml) template.

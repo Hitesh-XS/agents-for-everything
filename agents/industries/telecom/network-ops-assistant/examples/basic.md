@@ -37,7 +37,7 @@ This example contains a high-severity packet-loss alert and KPI measurements fro
 The agent should:
 
 1. Prioritise the supplied high-severity alert.
-2. Identify unusual KPI measurements using median absolute deviation.
+2. Identify unusual KPI measurements using a mean and standard deviation-based threshold.
 3. Summarise the alert and KPI findings.
 4. Recommend investigation steps without claiming a confirmed root cause.
 5. Request human review because an alert requires operator attention.

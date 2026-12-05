@@ -34,7 +34,13 @@ The agent is evaluated on the correctness, consistency, composability, and safet
 - Uses the delegated Anomaly Detector, which currently applies mean and standard deviation.
 - Reports zero-based indices returned by the delegated agent.
 - Does not flag stable measurements as anomalous.
-- Handles constant and short time series according to the worker implementation.
+- Handles constant time series according to the worker implementation.
+- Requires at least three measurements before delegating a KPI series to the Anomaly Detector.
+- Marks KPI series with fewer than three measurements as insufficient instead of interpreting them as anomaly-free.
+- Reports the sample count and minimum required sample count for every supplied KPI metric.
+- Reports top-level KPI data status as analyzed, insufficient, or not_provided.
+- Requests additional measurements and human review when KPI telemetry is insufficient or absent.
+- Does not increase incident priority solely because telemetry is missing or insufficient.
 - Returns a result for every supplied KPI metric.
 
 ## 5. Incident priority

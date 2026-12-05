@@ -1,6 +1,6 @@
 # Telecom Plan Advisor — Basic Example
 
-This example compares two hypothetical prepaid plans against a customer's monthly usage and budget.
+This example compares two hypothetical prepaid plans against a customer's monthly usage and monthly-equivalent spending budget.
 
 ## Input
 
@@ -55,9 +55,9 @@ afe run telecom/telecom-plan-advisor --input plan-input.json
 ## Expected behavior
 
 The advisor should:
-- Exclude plans that exceed the customer's budget.
+- Calculate each plan's monthly equivalent cost as price * 30 / validity_days and exclude plans whose monthly equivalent cost exceeds the customer's monthly budget. The upfront price may be higher than the monthly budget.
 - Compare each eligible plan's allowances with estimated usage.
-- Rank suitable plans by score and price.
+- Rank suitable plans by score and then lower monthly equivalent cost.
 - Return the best plan ID and explain any limitations.
 
 Run the evaluation suite with:
